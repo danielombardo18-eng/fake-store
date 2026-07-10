@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="synthwave">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compras Online</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.css" rel="stylesheet">
+</head>
+
+<body class="bg-base-200 text-base-content">
+    
+    <!-- Drawer: Contenedor principal -->
+    <div class="drawer drawer-end">
+        <input id="my-drawer-4" type="checkbox" class="drawer-toggle" />
+        
+        <div class="drawer-content">
+            <header class="navbar bg-base-100 shadow-lg px-8">
+                <div class="flex-1"><h1 class="text-2xl font-bold">Compras Online</h1></div>
+                <div><label for="my-drawer-4" class="btn btn-info">Carrito 🛒</label></div>
+            </header>
+
+            <main class="p-5">
+                <h2 class="text-3xl font-bold mb-5">Productos destacados</h2>
+                <div id="contenedor-productos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-20">
+                    <!-- Los productos se insertarán aquí -->
+                </div>
+            </main>
+
+            <!-- Footer movido aquí, dentro del drawer-content o del body -->
+            <footer class="footer bg-base-200 text-base-content p-10 mt-10">
+                <aside>
+                    <h2 class="text-xl font-bold">shopping</h2>
+                    <p>Tu tienda en línea<br>Compras rápidas y seguras</p>
+                </aside>
+            </footer>
+
+            <div class="bg-base-200 text-base-content p-4 text-center w-full">
+                © 2026 Compras Online
+                <a href="#" class="btn btn-ghost btn-xs">Facebook</a>
+                <a href="#" class="btn btn-ghost btn-xs">Instagram</a>
+                <a href="#" class="btn btn-ghost btn-xs">Twitter</a>
+            </div>
+        </div>
+
+        <!-- Sidebar: Tu Carrito -->
+        <div class="drawer-side">
+            <label for="my-drawer-4" class="drawer-overlay"></label>
+            <div class="menu p-4 w-80 min-h-full bg-base-200 text-base-content">
+                <h2 class="text-xl font-bold mb-4">Tu Carrito</h2>
+                <div id="contenedor-carrito"></div>
+                <div id="resumen-carrito" class="mt-4 border-t pt-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
