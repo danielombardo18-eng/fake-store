@@ -1,54 +1,133 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="synthwave">
+<html lang="es" data-theme="cupcake">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Compras Online</title>
+    <title>Fake Store</title>
+    <meta name="description" content="Catálogo detallado y compra segura en Fake Store">
+    
+    <!-- dirección de los estilos CSS personalizados para el diseño y la apariencia de la página -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    
+     <!-- llamado a los estilos de DaisyUI y TailwindCSS para el diseño y la apariencia de la página -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.css" rel="stylesheet">
 </head>
 
-<body class="bg-base-200 text-base-content">
+
+<body class="bg-base-300text-base-content min-h-screen flex flex-col">
     
-    <!-- Drawer: Contenedor principal -->
-    <div class="drawer drawer-end">
+    <!-- Drawer: Contenedor principal de DaisyUI para el carrito lateral -->
+    <div class="drawer drawer-end flex-grow flex flex-col">
         <input id="my-drawer-4" type="checkbox" class="drawer-toggle" />
         
-        <div class="drawer-content">
-            <header class="navbar bg-base-100 shadow-lg px-8">
-                <div class="flex-1"><h1 class="text-2xl font-bold">Compras Online</h1></div>
-                <div><label for="my-drawer-4" class="btn btn-info">Carrito 🛒</label></div>
-            </header>
-
-            <main class="p-5">
-                <h2 class="text-3xl font-bold mb-5">Productos destacados</h2>
-                <div id="contenedor-productos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-20">
-                    <!-- Los productos se insertarán aquí -->
+        <div class="drawer-content flex flex-col flex-grow">
+            
+            <!-- RF-007: Navbar Semántica con Logo, Buscador y Carrito -->
+            <nav class="navbar bg-base-100 shadow-lg px-4 sm:px-8 gap-4 flex-col sm:flex-row sticky top-0 z-40">
+                <div class="flex-1">
+                    <span class="text-2xl font-bold cursor-pointer tracking-wider text-primary select-none" onclick="navegarSPA('/')">
+                        Fake Store
+                    </span>
                 </div>
+                
+                <!-- Buscador (SPA Dynamic) -->
+                <div class="flex-none w-full sm:w-auto max-w-xs" id="wrapper-busqueda">
+                    <input 
+                        id="input-busqueda" 
+                        type="text" 
+                        placeholder="Buscar por título o descripción..." 
+                        class="input input-bordered input-info w-full input-sm rounded-lg" 
+                    />
+                </div>
+
+                <div class="flex gap-2 w-full sm:w-auto justify-end">
+                    <button onclick="navegarSPA('/cart')" class="btn btn-outline btn-sm font-medium">
+                        Ver Carrito 🛒
+                    </button>
+                    <label for="my-drawer-4" class="btn btn-info btn-sm font-medium">
+                        Sidebar 📋
+                    </label>
+                </div>
+            </nav>
+
+            <!-- 📦 Contenedor Principal (Layout Adaptable Móvil/Desktop) -->
+            <main class="p-4 sm:p-6 flex-grow container mx-auto grid grid-cols-1 lg:grid-cols-4 gap-6 sm:gap-8">
+                
+                <!-- Menú Lateral (Filtro de Categorías por URL) -->
+                <aside class="col-span-1" id="sidebar-categorias">
+                    <div class="bg-base-100 p-4 rounded-xl shadow-md border border-base-300 sticky top-20">
+                        <h3 class="font-bold text-lg mb-4 text-primary border-b border-base-300 pb-2">Categorías</h3>
+                        <ul id="contenedor-categorias" class="menu w-full rounded-box gap-1 px-0">
+                            <!-- RF-008: Spinner de carga inicial controlado por JS -->
+                        </ul>
+                    </div>
+                </aside>
+
+                <!-- Área Dinámica de Inyección para las Vistas -->
+                <section class="lg:col-span-3 animate-fade-in" id="contenedor-vistas-spa">
+                    
+                    <!-- 📌 Vista A: Catálogo General (/) -->
+                    <div id="vista-catalogo" class="hidden">
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-6">Productos destacados</h2>
+                        <div id="contenedor-productos" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+                    </div>
+
+                    <!-- 📌 Vista B: Detalles del Producto (/product/:id) -->
+                    <div id="vista-detalle" class="hidden"></div>
+
+                    <!-- 📌 Vista C: Página Completa del Carrito (/cart) -->
+                    <div id="vista-carrito-pagina" class="hidden">
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-6">Tu Carrito de Compras</h2>
+                        <div class="bg-base-100 p-4 sm:p-6 rounded-2xl shadow-xl border border-base-300">
+                            <div id="contenedor-carrito-pagina"></div>
+                            <div id="resumen-carrito-pagina" class="mt-6 border-t pt-4 text-right"></div>
+                        </div>
+                    </div>
+
+                    <!-- 📌 Vista D: Error 404 -->
+                    <div id="vista-404" class="hidden text-center py-16 sm:py-24">
+                        <div class="text-6xl sm:text-8xl font-extrabold text-primary">404</div>
+                        <p class="text-xl sm:text-2xl font-bold mt-4">Página no encontrada</p>
+                        <p class="opacity-70 mt-2">La sección que estás intentando buscar no existe.</p>
+                        <button onclick="navegarSPA('/')" class="btn btn-primary mt-6 btn-sm">Volver al Catálogo</button>
+                    </div>
+                </section>
+                
             </main>
 
-            <!-- Footer movido aquí, dentro del drawer-content o del body -->
-            <footer class="footer bg-base-200 text-base-content p-10 mt-10">
-                <aside>
-                    <h2 class="text-xl font-bold">shopping</h2>
-                    <p>Tu tienda en línea<br>Compras rápidas y seguras</p>
-                </aside>
+            <!-- RF-007: Footer con Información Básica -->
+            <footer class="footer bg-base-100 text-base-content p-8 sm:p-10 mt-10 border-t border-base-300">
+                <div class="container mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+                    <aside>
+                        <h2 class="text-xl font-bold text-primary">Fake Store Inc.</h2>
+                        <p class="mt-2 opacity-80">Tu pasarela de compras en línea ágil, moderna y segura.</p>
+                        <p class="text-xs opacity-50 mt-4">© 2026 Fake Store. Todos los derechos reservados.</p>
+                    </aside>
+                    <div>
+                        <h4 class="footer-title opacity-100 text-secondary font-bold">Enlaces Útiles</h4> 
+                        <a onclick="navegarSPA('/')" class="link link-hover">Catálogo Principal</a>
+                        <a onclick="navegarSPA('/cart')" class="link link-hover">Carrito de Compras</a>
+                    </div>
+                    <div>
+                        <h4 class="footer-title opacity-100 text-secondary font-bold">Redes Sociales</h4> 
+                        <div class="flex gap-4 mt-2">
+                            <a href="#" class="btn btn-ghost btn-sm p-0 hover:bg-transparent text-info">Facebook</a>
+                            <a href="#" class="btn btn-ghost btn-sm p-0 hover:bg-transparent text-info">Instagram</a>
+                            <a href="#" class="btn btn-ghost btn-sm p-0 hover:bg-transparent text-info">Twitter</a>
+                        </div>
+                    </div>
+                </div>
             </footer>
-
-            <div class="bg-base-200 text-base-content p-4 text-center w-full">
-                © 2026 Compras Online
-                <a href="#" class="btn btn-ghost btn-xs">Facebook</a>
-                <a href="#" class="btn btn-ghost btn-xs">Instagram</a>
-                <a href="#" class="btn btn-ghost btn-xs">Twitter</a>
-            </div>
         </div>
 
-        <!-- Sidebar: Tu Carrito -->
-        <div class="drawer-side">
+        <!-- Sidebar Derecho: Desplegable lateral del Carrito -->
+        <div class="drawer-side z-50">
             <label for="my-drawer-4" class="drawer-overlay"></label>
-            <div class="menu p-4 w-80 min-h-full bg-base-200 text-base-content">
-                <h2 class="text-xl font-bold mb-4">Tu Carrito</h2>
-                <div id="contenedor-carrito"></div>
+            <div class="menu p-4 w-80 min-h-full bg-base-100 text-base-content border-l border-base-300">
+                <h2 class="text-xl font-bold mb-4 border-b pb-2 text-primary">Tu Carrito</h2>
+                <div id="contenedor-carrito" class="flex-grow overflow-y-auto"></div>
                 <div id="resumen-carrito" class="mt-4 border-t pt-4"></div>
             </div>
         </div>
